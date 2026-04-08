@@ -1,0 +1,23 @@
+{
+  "overview": "An AI-powered video generation platform where users can create high-quality videos from text prompts. Features a sleek dark interface with style controls, aspect ratio and duration options, and a full video gallery with real-time status tracking.",
+  "features": [
+    "Text-to-video generation with prompt input",
+    "Style selector (cinematic, realistic, anime, 3D, neon, abstract)",
+    "Aspect ratio and duration controls",
+    "Video gallery with live status badges",
+    "Real-time job status polling",
+    "Video detail view with player and download",
+    "Dark sidebar navigation",
+    "Backend job management and storage",
+    "HTTP outcalls to AI video generation API"
+  ],
+  "category": "productivity",
+  "tags": [
+    "ai",
+    "video-generation",
+    "text-to-video",
+    "gallery",
+    "dark-theme"
+  ],
+  "last_updated": "2026-04-08T14:09:32.159Z"
+}

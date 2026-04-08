@@ -1,0 +1,31 @@
+// Version: 1.0.0
+type JobId__339598917 = Nat;
+type JobId__557848348 = JobId__339598917;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Timestamp__301639476 = Int;
+type Timestamp__780518037 = Timestamp__301639476;
+type VideoJobInternal__839619063 =
+  {
+    aspect_ratio : Text;
+    var completed_at : ?Timestamp__780518037;
+    created_at : Timestamp__780518037;
+    duration : Text;
+    var error_message : ?Text;
+    id : JobId__557848348;
+    prompt : Text;
+    var status : VideoStatus__673952497;
+    style : Text;
+    var thumbnail_url : ?Text;
+    var video_url : ?Text
+  };
+type VideoStatus__673952497 = {#completed; #failed; #processing; #queued};
+actor {
+  stable jobs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?VideoJobInternal__839619063]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextId : {var value : Nat}
+};

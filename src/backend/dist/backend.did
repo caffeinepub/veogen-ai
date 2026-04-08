@@ -1,0 +1,78 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type VideoStatus = 
+ variant {
+   completed;
+   failed;
+   processing;
+   queued;
+ };
+type VideoJob = 
+ record {
+   aspect_ratio: text;
+   completed_at: opt Timestamp;
+   created_at: Timestamp;
+   duration: text;
+   error_message: opt text;
+   id: JobId;
+   prompt: text;
+   status: VideoStatus;
+   style: text;
+   thumbnail_url: opt text;
+   video_url: opt text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type JobId = nat;
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  createJob: (prompt: text, style: text, aspect_ratio: text, duration:
+   text) -> (nat);
+  deleteJob: (id: nat) -> (bool);
+  getJob: (id: nat) -> (opt VideoJob) query;
+  listJobs: () -> (vec VideoJob) query;
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  triggerVideoGeneration: (id: nat) -> ();
+  updateJobStatus: (id: nat, newStatus: VideoStatus, video_url: opt text,
+   error_message: opt text) -> ();
+}
